@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extrator de Cores - Guimarães e Sousa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .image-container {
+            text-align: center;
+        }
+        .image-container img {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: crosshair;
+        }
+        .color-palette {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .color-box {
+            width: 100px;
+            height: 100px;
+            border: 2px solid #333;
+            margin: 10px;
+            display: inline-block;
+            border-radius: 5px;
+        }
+        .color-info {
+            margin-top: 20px;
+        }
+        .color-code {
+            font-family: monospace;
+            background: #e0e0e0;
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin: 5px;
+            display: inline-block;
+        }
+        h1 {
+            text-align: center;
+            color: #1a1a2e;
+        }
+        .instructions {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 Extrator de Cores - Identidade Visual</h1>
+    
+    <div class="instructions">
+        <strong>Instruções:</strong> Clique nas imagens abaixo para extrair as cores principais. 
+        As cores serão exibidas na paleta ao lado. Use essas cores para atualizar o arquivo CSS.
+    </div>
+
+    <div class="container">
+        <div class="image-container">
+            <h2>Logo</h2>
+            <img id="logoImg" src="IDENTIDADE_VISUAL/Logotipo e suas variações (jpeg)/Prancheta 150.png" alt="Logo">
+            <p><small>Clique na imagem para extrair cores</small></p>
+        </div>
+
+        <div class="color-palette">
+            <h2>Paleta de Cores Extraídas</h2>
+            <div id="colorDisplay"></div>
+            <div class="color-info">
+                <h3>Códigos CSS:</h3>
+                <div id="colorCodes"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const logoImg = document.getElementById('logoImg');
+        const colorDisplay = document.getElementById('colorDisplay');
+        const colorCodes = document.getElementById('colorCodes');
+        const colors = new Set();
+
+        logoImg.addEventListener('click', (e) => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = logoImg.naturalWidth;
+            canvas.height = logoImg.naturalHeight;
+            ctx.drawImage(logoImg, 0, 0);
+            
+            const x = e.offsetX;
+            const y = e.offsetY;
+            const scaleX = logoImg.naturalWidth / logoImg.offsetWidth;
+            const scaleY = logoImg.naturalHeight / logoImg.offsetHeight;
+            const pixelX = Math.floor(x * scaleX);
+            const pixelY = Math.floor(y * scaleY);
+            
+            const imageData = ctx.getImageData(pixelX, pixelY, 1, 1);
+            const [r, g, b] = imageData.data;
+            const hex = '#' + [r, g, b].map(x => {
+                const hex = x.toString(16);
+                return hex.length === 1 ? '0' + hex : hex;
+            }).join('');
+            
+            if (!colors.has(hex)) {
+                colors.add(hex);
+                displayColor(hex);
+            }
+        });
+
+        function displayColor(hex) {
+            const colorBox = document.createElement('div');
+            colorBox.className = 'color-box';
+            colorBox.style.backgroundColor = hex;
+            colorBox.title = hex;
+            colorDisplay.appendChild(colorBox);
+
+            const colorCode = document.createElement('span');
+            colorCode.className = 'color-code';
+            colorCode.textContent = hex;
+            colorCodes.appendChild(colorCode);
+        }
+    </script>
+</body>
+</html>

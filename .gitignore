@@ -1,0 +1,28 @@
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Arquivos temporários
+*.tmp
+*.log
+*.cache
+
+# Arquivos de ambiente
+.env
+.env.local
+
+# Node modules (se houver)
+node_modules/
+package-lock.json
+
+# Arquivos de build
+dist/
+build/
